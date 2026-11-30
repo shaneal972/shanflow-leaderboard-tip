@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Lab, LabAuditSummary } from '@/types/tip';
 import { auditQuai3Excel, auditQuai3Docx, mergeQuai3Audits } from '@/lib/lab/quai3AuditEngine';
+import { auditDotationExcel, auditDotationDocx, mergeDotationAudits } from '@/lib/lab/dotationAuditEngine';
 import {
   FileSpreadsheet,
   FileText,
@@ -21,13 +22,23 @@ interface LabQuai3DualAuditorProps {
 }
 
 export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
+  lab,
   initialAudit,
   onAuditComplete,
   disabled = false,
 }) => {
+  const isDotation = lab.id === 'tp-bur-04-dsi-dotation';
+  const mergeFn = isDotation ? mergeDotationAudits : mergeQuai3Audits;
+  const excelExpectedCount = isDotation ? 3 : 4;
+  const docxExpectedCount = isDotation ? 3 : 2;
+
   const [excelAudit, setExcelAudit] = useState<LabAuditSummary | null>(() => {
     if (!initialAudit?.details) return null;
-    const excelDetails = initialAudit.details.filter((d) => d.milestoneId.startsWith('q1') || d.milestoneId.startsWith('q2') || d.milestoneId.startsWith('q3') || d.milestoneId.startsWith('q4'));
+    const excelDetails = initialAudit.details.filter((d) =>
+      isDotation
+        ? d.milestoneId.startsWith('d1') || d.milestoneId.startsWith('d2') || d.milestoneId.startsWith('d3')
+        : d.milestoneId.startsWith('q1') || d.milestoneId.startsWith('q2') || d.milestoneId.startsWith('q3') || d.milestoneId.startsWith('q4')
+    );
     if (excelDetails.length === 0) return null;
     const valid = excelDetails.filter((d) => d.status === 'valide').length;
     return {
@@ -35,16 +46,20 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
       fileName: 'Classeur enregistré',
       fileSize: 0,
       validCount: valid,
-      milestonesCount: 4,
-      scorePct: Math.round((valid / 4) * 100),
-      isFullyValid: valid === 4,
+      milestonesCount: excelExpectedCount,
+      scorePct: Math.round((valid / excelExpectedCount) * 100),
+      isFullyValid: valid === excelExpectedCount,
       details: excelDetails,
     };
   });
 
   const [docxAudit, setDocxAudit] = useState<LabAuditSummary | null>(() => {
     if (!initialAudit?.details) return null;
-    const docxDetails = initialAudit.details.filter((d) => d.milestoneId.startsWith('q5') || d.milestoneId.startsWith('q6'));
+    const docxDetails = initialAudit.details.filter((d) =>
+      isDotation
+        ? d.milestoneId.startsWith('d4') || d.milestoneId.startsWith('d5') || d.milestoneId.startsWith('d6')
+        : d.milestoneId.startsWith('q5') || d.milestoneId.startsWith('q6')
+    );
     if (docxDetails.length === 0) return null;
     const valid = docxDetails.filter((d) => d.status === 'valide').length;
     return {
@@ -52,9 +67,9 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
       fileName: 'Document enregistré',
       fileSize: 0,
       validCount: valid,
-      milestonesCount: 2,
-      scorePct: Math.round((valid / 2) * 100),
-      isFullyValid: valid === 2,
+      milestonesCount: docxExpectedCount,
+      scorePct: Math.round((valid / docxExpectedCount) * 100),
+      isFullyValid: valid === docxExpectedCount,
       details: docxDetails,
     };
   });
@@ -65,7 +80,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
   const docxRef = useRef<HTMLInputElement>(null);
 
   const handleTriggerMerge = (nextExcel: LabAuditSummary | null, nextDocx: LabAuditSummary | null) => {
-    const merged = mergeQuai3Audits(nextExcel, nextDocx);
+    const merged = mergeFn(nextExcel, nextDocx);
     if (merged) {
       onAuditComplete(merged);
       if (merged.isFullyValid) {
@@ -87,7 +102,9 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
     setIsAuditingXlsx(true);
     try {
       const buf = await file.arrayBuffer();
-      const summary = await auditQuai3Excel(buf, file.name, file.size);
+      const summary = isDotation
+        ? await auditDotationExcel(buf, file.name, file.size)
+        : await auditQuai3Excel(buf, file.name, file.size);
       setExcelAudit(summary);
       handleTriggerMerge(summary, docxAudit);
     } catch (err: any) {
@@ -105,7 +122,9 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
     setIsAuditingDocx(true);
     try {
       const buf = await file.arrayBuffer();
-      const summary = await auditQuai3Docx(buf, file.name, file.size);
+      const summary = isDotation
+        ? await auditDotationDocx(buf, file.name, file.size)
+        : await auditQuai3Docx(buf, file.name, file.size);
       setDocxAudit(summary);
       handleTriggerMerge(excelAudit, summary);
     } catch (err: any) {
@@ -115,7 +134,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
     }
   };
 
-  const mergedScore = mergeQuai3Audits(excelAudit, docxAudit);
+  const mergedScore = mergeFn(excelAudit, docxAudit);
 
   return (
     <div className="space-y-4">
@@ -161,7 +180,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           </div>
           {excelAudit ? (
             <div className="text-xs font-mono font-bold text-emerald-300">
-              {excelAudit.validCount}/4 jalons validés ({excelAudit.fileName})
+              {excelAudit.validCount}/{excelExpectedCount} jalons validés ({excelAudit.fileName})
             </div>
           ) : (
             <div className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400">
@@ -212,7 +231,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           </div>
           {docxAudit ? (
             <div className="text-xs font-mono font-bold text-sky-300">
-              {docxAudit.validCount}/2 jalons validés ({docxAudit.fileName})
+              {docxAudit.validCount}/{docxExpectedCount} jalons validés ({docxAudit.fileName})
             </div>
           ) : (
             <div className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400">

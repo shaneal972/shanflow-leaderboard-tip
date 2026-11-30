@@ -319,23 +319,23 @@ export const CHRONOGRAMME_SESSIONS: ChronogrammeSession[] = [
     isoDate: '2026-12-01',
     horaire: '08h30 - 12h30',
     duree: '4h',
-    titre: 'Automatisation Documentaire : Publipostage RH Sécurisé',
+    titre: 'Automatisation Documentaire : Publipostage DSI & Nettoyage de Base',
     module: 'Palier 2 - Publipostage & Gestion documentaire',
     filiere: 'TECHNICIEN INFORMATIQUE DE PROXIMITE',
     nomFormateur: 'JACQUA David',
     objectifs: [
-      { bold: 'Réaliser une campagne de publipostage complexe ', text: '(courriers et e-mails personnalisés) sans décalage de champs.' },
-      { bold: 'Préparer et fiabiliser la source de données ', text: 'Excel (formatage des civilités, adresses postales, codes postaux sur 5 chiffres).' },
-      { bold: 'Gérer les règles conditionnelles de fusion ', text: '(champ SI... ALORS... SINON pour adapter le texte au profil de l\'usager).' }
+      { bold: 'Réaliser une campagne de publipostage complexe ', text: '(85 fiches de dotation matériel DSI) sans décalage de champs.' },
+      { bold: 'Préparer et fiabiliser la source de données ', text: 'Excel (SUPPRESPACE, civilités M./Mme, codes postaux sur 5 chiffres, 0 ligne vide).' },
+      { bold: 'Gérer les commutateurs et règles conditionnelles ', text: '(Alt+F9 date FR \\@ "dd/MM/yyyy" et champ SI... ALORS... SINON selon le type de matériel).' }
     ],
     contenu: [
-      { bold: 'Scénario RH KLF : ', text: 'Élodie (Ressources Humaines) doit convoquer 85 collaborateurs aux visites médicales et formations sécurité obligatoires.' },
-      { bold: 'Préparation du fichier source : ', text: 'Nettoyage des codes postaux (format 971XX), correction des espaces insécables et vérification des adresses mails.' },
-      { bold: 'Exécution de la fusion : ', text: 'Liaison entre la trame Word et la base de données, aperçu individuel des fusions et génération du document final scindé.' }
+      { bold: 'Scénario DSI KLF : ', text: 'Marc VERDIER (DSI) doit éditer 85 fiches de dotation matériel et charte informatique pour les agents de Jarry et Fort-de-France.' },
+      { bold: 'Préparation du fichier source : ', text: 'Nettoyage des espaces parasites, codes postaux (format 00000) et suppression des lignes vides.' },
+      { bold: 'Exécution de la fusion (75 % guidé / 25 % défi) : ', text: 'Réparation du bloc adresse (¶), liaison Excel-Word, défis Alt+F9 & règle matériel, puis auto-audit sur Tech Lab.' }
     ],
     supports: [
-      { bold: 'Fichier source RH KLF (85 lignes).', text: '' },
-      { bold: 'Trame de convocation officielle KLF.', text: '' }
+      { bold: 'Tech Lab klf-leaderboard : ', text: 'Atelier tp-bur-04-dsi-dotation (KLF_DSI_Dotations_85_BRUT.xlsx et KLF_Modele_Dotation_DSI_BRUT.docx).' },
+      { bold: 'Fiche mémo : ', text: 'Le publipostage Word et Excel en mots simples.' }
     ],
     remarques: [
       { bold: 'Compétence très demandée en entreprise : ', text: 'les apprenants ont compris le piège classique des codes postaux transformés en nombres à 4 chiffres (perte du zéro initial).' }

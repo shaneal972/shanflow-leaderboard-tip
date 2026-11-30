@@ -4,6 +4,8 @@ import { isAdminAuthenticated } from '@/lib/adminAuth';
 import { buildCorinneCorrigeWorkbook } from '@/lib/lab/corinneWorkbook';
 import { buildQuai3CorrigeWorkbook } from '@/lib/lab/quai3Workbook';
 import { buildQuai3CorrigeDocxBuffer } from '@/lib/lab/quai3Docx';
+import { buildDotationCorrigeWorkbook } from '@/lib/lab/dotationWorkbook';
+import { buildDotationCorrigeDocxBuffer } from '@/lib/lab/dotationDocx';
 
 export async function GET(req: NextRequest) {
   try {
@@ -15,6 +17,31 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const labId = searchParams.get('labId') || 'tp-bur-01-corinne';
     const part = searchParams.get('part') || 'xlsx';
+
+    if (labId === 'tp-bur-04-dsi-dotation') {
+      if (part === 'docx') {
+        const docBuffer = buildDotationCorrigeDocxBuffer();
+        return new NextResponse(new Uint8Array(docBuffer), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'Content-Disposition': 'attachment; filename="KLF_Modele_Dotation_DSI_CORRIGE.docx"',
+            'Cache-Control': 'no-store, max-age=0',
+          },
+        });
+      }
+
+      const wb = buildDotationCorrigeWorkbook();
+      const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
+      return new Response(buffer, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'Content-Disposition': 'attachment; filename="KLF_DSI_Dotations_85_CORRIGE.xlsx"',
+          'Cache-Control': 'no-store, max-age=0',
+        },
+      });
+    }
 
     if (labId === 'tp-bur-03-quai3-pack') {
       if (part === 'docx') {

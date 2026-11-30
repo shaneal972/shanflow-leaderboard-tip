@@ -70,7 +70,12 @@ export const LabNotebookForm: React.FC<LabNotebookFormProps> = ({
 
     const totalJalons = currentAudit.milestonesCount || lab.jalons.length || 5;
     const demarcheBlock =
-      lab.id === 'tp-bur-03-quai3-pack'
+      lab.id === 'tp-bur-04-dsi-dotation'
+        ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (PUBLIPOSTAGE DSI — 85 AGENTS) :
+1. Acte 1 (Excel) : nettoyage des espaces parasites (=SUPPRESPACE + Collage spécial > Valeurs), normalisation des civilités (M./Mme sur colonne A), préservation des codes postaux sur 5 chiffres (format 00000 pour 06000) et suppression des 2 lignes vides.
+2. Acte 2 (Word) : affichage des marques (¶), suppression du saut de paragraphe parasite et des espaces multiples dans le bloc adresse, liaison à Dotations_KLF$, verrouillage de la date française via Alt+F9 (\\@ "dd/MM/yyyy") et règle conditionnelle Si... Alors... Sinon (Tablette Zebra vs PC Portable).
+3. Sécurité DSI : impression des fiches de dotation avec rétention par code PIN individuel sur le copieur réseau déployé par GPO.`
+        : lab.id === 'tp-bur-03-quai3-pack'
         ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (QUAI N°3) :
 1. Acte 1 (Excel / Google Sheets) : calcul du poids total (=E4*F4), TVA Guadeloupe (8,5 %) bloquée par $J$2, alerte sécurité chariot 2 500 kg (=SI), liaison RECHERCHEV + SUPPRESPACE + SIERREUR, statistiques SOMME/MOYENNE/MAX/MIN/NB.SI et graphique.
 2. Acte 2 (Word / Google Docs) : suppression des appuis Entrée multiples, application des Styles Titre 1/2, saut de page (Ctrl+Entrée), sommaire automatique, insertion des 2 captures Win+Maj+S et du mini-tableau.`
