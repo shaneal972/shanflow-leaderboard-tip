@@ -686,6 +686,30 @@ export async function getLabsData(): Promise<Lab[]> {
 }
 
 /**
+ * Récupère un atelier KLF Tech Lab par son ID en fusionnant son statut réel depuis Supabase.
+ */
+export async function getLabByIdWithStatus(labId: string): Promise<Lab | undefined> {
+  const staticLab = getLabById(labId);
+  if (!staticLab) return undefined;
+
+  try {
+    const { data, error } = await supabaseServer
+      .from('sf_labs')
+      .select('statut, titre, description')
+      .eq('id', labId)
+      .maybeSingle();
+
+    if (error || !data) return staticLab;
+    return {
+      ...staticLab,
+      statut: (data.statut as Lab['statut']) || staticLab.statut,
+    };
+  } catch {
+    return staticLab;
+  }
+}
+
+/**
  * Récupère la soumission d'un atelier TP pour un apprenant donné.
  */
 export async function getLabSubmissionByApprenant(labId: string, apprenantId: string): Promise<LabSubmission | null> {

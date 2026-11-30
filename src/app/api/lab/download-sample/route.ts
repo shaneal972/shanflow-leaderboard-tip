@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as XLSX from 'xlsx';
+import { isAdminAuthenticated } from '@/lib/adminAuth';
+import { getLabByIdWithStatus } from '@/lib/supabase';
 import { generateCorinneBrutWorkbook } from '@/lib/lab/corinneWorkbook';
 import { generateQuai3BrutWorkbook } from '@/lib/lab/quai3Workbook';
 import { buildQuai3BrutDocxBuffer } from '@/lib/lab/quai3Docx';
@@ -13,6 +15,18 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const labId = searchParams.get('labId') || 'tp-bur-01-corinne';
     const part = searchParams.get('part') || 'xlsx';
+
+    const [lab, isFormateur] = await Promise.all([
+      getLabByIdWithStatus(labId),
+      isAdminAuthenticated(),
+    ]);
+
+    if (lab && lab.statut !== 'ouvert' && !isFormateur) {
+      return NextResponse.json(
+        { error: 'Atelier verrouillé : téléchargement réservé au début de séance.' },
+        { status: 403 }
+      );
+    }
 
     if (labId === 'tp-bur-04-dsi-dotation') {
       if (part === 'docx') {

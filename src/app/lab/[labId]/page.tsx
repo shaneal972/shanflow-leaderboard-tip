@@ -1,9 +1,10 @@
 import React from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getLabById } from '@/lib/lab/labData';
+import { Lock, ArrowLeft } from 'lucide-react';
 import { getActiveTechnicianId } from '@/lib/studentAuth';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
-import { getAllApprenantsAdmin, getApprenantById, supabaseServer } from '@/lib/supabase';
+import { getAllApprenantsAdmin, getApprenantById, getLabByIdWithStatus, supabaseServer } from '@/lib/supabase';
 import { buildLabParticipantsProgress } from '@/core/domain/labProgress';
 import { MOCK_APPRENANTS } from '@/data/mockData';
 import { LabWorkbench } from '@/components/lab/LabWorkbench';
@@ -19,7 +20,7 @@ interface LabPageProps {
 
 export default async function LabDetailPage({ params }: LabPageProps) {
   const { labId } = await params;
-  const lab = getLabById(labId);
+  const lab = await getLabByIdWithStatus(labId);
 
   if (!lab) {
     notFound();
@@ -27,6 +28,37 @@ export default async function LabDetailPage({ params }: LabPageProps) {
 
   const isFormateur = await isAdminAuthenticated();
   const activeTechnicianId = await getActiveTechnicianId();
+
+  // Verrouillage strict côté serveur si l'atelier est planifié ('a_venir') : seul le formateur DSI y accède
+  if (lab.statut !== 'ouvert' && !isFormateur) {
+    return (
+      <div className="max-w-xl mx-auto my-12 p-8 rounded-3xl slate-glass border border-amber-500/30 text-center space-y-5">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <Lock className="w-7 h-7" />
+        </div>
+        <div className="space-y-2">
+          <span className="inline-block px-3 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+            ATELIER VERROUILLÉ PAR LE FORMATEUR DSI
+          </span>
+          <h1 className="text-xl sm:text-2xl font-bold text-white font-['Lexend']">
+            {lab.titre}
+          </h1>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Cet atelier n&apos;est pas encore ouvert à la promotion. Le formateur le déverrouillera en direct au début de la séance.
+          </p>
+        </div>
+        <div className="pt-2">
+          <Link
+            href="/lab"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-teal-500/15 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-teal-500/30 transition-all"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Retour au catalogue des ateliers</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   // Détermination de l'apprenant actif
   let student = null;

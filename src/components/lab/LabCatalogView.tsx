@@ -1,15 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Lab, Apprenant } from '@/types/tip';
+import { toggleLabStatusAction } from '@/app/lab/actions';
 import { 
   FlaskConical, 
   Trophy, 
   Clock, 
   ArrowRight, 
   Lock, 
+  Unlock,
   ShieldCheck, 
   KeyRound, 
   Sparkles,
@@ -31,6 +33,26 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
 }) => {
   const router = useRouter();
   const [student, setStudent] = useState<Apprenant | null>(currentStudent);
+  const [labItems, setLabItems] = useState<Lab[]>(labs);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [, startTransition] = useTransition();
+
+  const handleToggleLabStatus = (labId: string, currentStatus: Lab['statut']) => {
+    const nextStatus: 'ouvert' | 'a_venir' = currentStatus === 'ouvert' ? 'a_venir' : 'ouvert';
+    setTogglingId(labId);
+    startTransition(async () => {
+      const res = await toggleLabStatusAction(labId, nextStatus);
+      if (res.success && res.statut) {
+        setLabItems((prev) =>
+          prev.map((l) => (l.id === labId ? { ...l, statut: res.statut! } : l))
+        );
+        router.refresh();
+      } else {
+        alert(res.error || 'Impossible de modifier le statut de cet atelier.');
+      }
+      setTogglingId(null);
+    });
+  };
 
   const handleLoginSuccess = (newStudent: { id: string; prenom: string; nom: string; points_total: number; palier_actuel: string; equipe: string }) => {
     setStudent(newStudent as unknown as Apprenant);
@@ -116,8 +138,9 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {labs.map((lab) => {
+            {labItems.map((lab) => {
               const isOpen = lab.statut === 'ouvert';
+              const isToggling = togglingId === lab.id;
 
               return (
                 <div
@@ -125,7 +148,9 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
                   className={`p-5 rounded-3xl slate-glass border flex flex-col justify-between transition-all ${
                     isOpen
                       ? 'border-white/10 hover:border-teal-500/40 hover:shadow-[0_8px_30px_rgba(0,180,216,0.15)] group'
-                      : 'border-white/5 opacity-60'
+                      : isFormateur
+                        ? 'border-amber-500/30 bg-amber-950/10'
+                        : 'border-white/5 opacity-60'
                   }`}
                 >
                   <div className="space-y-3">
@@ -159,13 +184,19 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-2">
-                    {isOpen ? (
+                  <div className="pt-4 mt-2 space-y-2">
+                    {isOpen || isFormateur ? (
                       <Link
                         href={`/lab/${lab.id}`}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-teal-500/10 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-teal-500/30 transition-all shadow-sm active:scale-95"
+                        className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold border transition-all shadow-sm active:scale-95 ${
+                          isOpen
+                            ? 'bg-teal-500/10 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border-teal-500/30'
+                            : 'bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border-amber-500/30'
+                        }`}
                       >
-                        <span>Ouvrir l&apos;établi technique</span>
+                        <span>
+                          {isOpen ? "Ouvrir l'établi technique" : "Aperçu DSI (Verrouillé stagiaires)"}
+                        </span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     ) : (
@@ -173,6 +204,31 @@ export const LabCatalogView: React.FC<LabCatalogViewProps> = ({
                         <Lock className="w-3.5 h-3.5" />
                         <span>Bientôt disponible</span>
                       </div>
+                    )}
+
+                    {isFormateur && (
+                      <button
+                        type="button"
+                        disabled={isToggling}
+                        onClick={() => handleToggleLabStatus(lab.id, lab.statut)}
+                        className={`w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-[11px] font-mono font-bold border transition-all ${
+                          isOpen
+                            ? 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border-rose-500/30'
+                            : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/35'
+                        }`}
+                      >
+                        {isOpen ? (
+                          <>
+                            <Lock className="w-3.5 h-3.5" />
+                            <span>{isToggling ? 'Verrouillage...' : 'Verrouiller aux stagiaires'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Unlock className="w-3.5 h-3.5" />
+                            <span>{isToggling ? 'Ouverture...' : 'Ouvrir aux stagiaires (1 clic)'}</span>
+                          </>
+                        )}
+                      </button>
                     )}
                   </div>
                 </div>

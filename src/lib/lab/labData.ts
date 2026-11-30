@@ -167,7 +167,7 @@ export const LAB_BUR_04_DOTATION: Lab = {
   fichier_modele_nom: 'KLF_DSI_Dotations_85_BRUT.xlsx',
   fichier_modele_url: '/api/lab/download-sample?labId=tp-bur-04-dsi-dotation',
   duree_estimee: '4h00',
-  statut: 'ouvert',
+  statut: 'a_venir',
   objectifs: [
     'Assainir une source Excel de 85 agents (=SUPPRESPACE, normalisation M./Mme, codes postaux 00000).',
     'Diagnostiquer et supprimer un saut de paragraphe parasite (¶) dans un bloc d’adresse Word.',

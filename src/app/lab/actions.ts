@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { supabaseServer } from '@/lib/supabase';
+import { supabaseServer, getLabByIdWithStatus } from '@/lib/supabase';
 import { getLabById } from '@/lib/lab/labData';
 import { isAdminAuthenticated } from '@/lib/adminAuth';
 import { getActiveTechnicianId, isStudentAuthenticated } from '@/lib/studentAuth';
@@ -64,9 +64,16 @@ export async function saveLabProgressAction(formData: {
       };
     }
 
-    const lab = getLabById(labId);
+    const lab = await getLabByIdWithStatus(labId);
     if (!lab) {
       return { success: false, error: 'Atelier TP introuvable.' };
+    }
+
+    if (lab.statut !== 'ouvert' && !isFormateur) {
+      return {
+        success: false,
+        error: 'Cet atelier est actuellement verrouillé par le formateur DSI.',
+      };
     }
 
     const jalonsValides = auditResults?.validCount || 0;
@@ -253,5 +260,53 @@ export async function homologuerLabAction(params: {
   } catch (error: any) {
     console.error('Erreur homologuerLabAction:', error);
     return { success: false, error: error.message || 'Erreur lors de l\'homologation formateur.' };
+  }
+}
+
+const ToggleLabStatusSchema = z.object({
+  labId: z.string().min(1),
+  nextStatus: z.enum(['ouvert', 'a_venir']),
+});
+
+/**
+ * Permet au formateur référent DSI d'ouvrir ou verrouiller un atelier en 1 clic.
+ */
+export async function toggleLabStatusAction(
+  labId: string,
+  nextStatus: 'ouvert' | 'a_venir'
+): Promise<{ success: boolean; statut?: 'ouvert' | 'a_venir'; error?: string }> {
+  try {
+    const isFormateur = await isAdminAuthenticated();
+    if (!isFormateur) {
+      return { success: false, error: 'Accès refusé : réservé au formateur référent DSI.' };
+    }
+
+    const parsed = ToggleLabStatusSchema.safeParse({ labId, nextStatus });
+    if (!parsed.success) {
+      return { success: false, error: 'Paramètres invalides.' };
+    }
+
+    const staticLab = getLabById(parsed.data.labId);
+    if (!staticLab) {
+      return { success: false, error: 'Atelier introuvable.' };
+    }
+
+    const { error } = await supabaseServer
+      .from('sf_labs')
+      .update({ statut: parsed.data.nextStatus })
+      .eq('id', parsed.data.labId);
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    revalidatePath('/lab');
+    revalidatePath(`/lab/${parsed.data.labId}`);
+    revalidatePath('/admin');
+
+    return { success: true, statut: parsed.data.nextStatus };
+  } catch (error: any) {
+    console.error('Erreur toggleLabStatusAction:', error);
+    return { success: false, error: error.message || 'Impossible de modifier le statut de l’atelier.' };
   }
 }
