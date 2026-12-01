@@ -299,9 +299,11 @@ export const LabWorkbench: React.FC<LabWorkbenchProps> = ({
                   Inspecteur &amp; Auto-audit en direct
                 </h2>
                 <p className="text-[11px] text-slate-400">
-                  {lab.id === 'tp-bur-03-quai3-pack' || lab.id === 'tp-bur-04-dsi-dotation'
-                    ? `Déposez votre tableur (.xlsx) et votre document (.docx) pour valider les ${lab.jalons.length} jalons.`
-                    : `Déposez votre fichier .xlsx pour vérifier automatiquement les ${lab.jalons.length} jalons d'inspection.`}
+                  {lab.id === 'tp-bur-04-dsi-dotation'
+                    ? `Déposez votre tableur Calc (.ods / .xlsx) et votre modèle Writer (.odt / .docx) pour valider les ${lab.jalons.length} jalons.`
+                    : lab.id === 'tp-bur-03-quai3-pack'
+                      ? `Déposez votre tableur (.xlsx) et votre document (.docx) pour valider les ${lab.jalons.length} jalons.`
+                      : `Déposez votre fichier .xlsx pour vérifier automatiquement les ${lab.jalons.length} jalons d'inspection.`}
                 </p>
               </div>
               <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 text-slate-400 border border-white/5">

@@ -71,9 +71,9 @@ export const LabNotebookForm: React.FC<LabNotebookFormProps> = ({
     const totalJalons = currentAudit.milestonesCount || lab.jalons.length || 5;
     const demarcheBlock =
       lab.id === 'tp-bur-04-dsi-dotation'
-        ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (PUBLIPOSTAGE DSI — 85 AGENTS) :
-1. Acte 1 (Excel) : nettoyage des espaces parasites (=SUPPRESPACE + Collage spécial > Valeurs), normalisation des civilités (M./Mme sur colonne A), préservation des codes postaux sur 5 chiffres (format 00000 pour 06000) et suppression des 2 lignes vides.
-2. Acte 2 (Word) : affichage des marques (¶), suppression du saut de paragraphe parasite et des espaces multiples dans le bloc adresse, liaison à Dotations_KLF$, verrouillage de la date française via Alt+F9 (\\@ "dd/MM/yyyy") et règle conditionnelle Si... Alors... Sinon (Tablette Zebra vs PC Portable).
+        ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (PUBLIPOSTAGE DSI LIBREOFFICE — 85 AGENTS) :
+1. Acte 1 (LibreOffice Calc) : suppression des 2 lignes vides, nettoyage des espaces (=SUPPRESPACE + Ctrl+Maj+V Texte), normalisation des civilités (M./Mme col. A), codes postaux sur 5 chiffres (format 00000) et création des colonnes Date_FR (=TEXTE) et Consigne_Securite (=SI).
+2. Acte 2 (LibreOffice Writer) : activation des marques (¶ / Ctrl+F10), assainissement du bloc adresse, liaison de la source Calc (Édition > Changer de base de données > Dotations_KLF), insertion des champs via Ctrl+Maj+F4 et fusion par lettre type (Fichier > Imprimer).
 3. Sécurité DSI : impression des fiches de dotation avec rétention par code PIN individuel sur le copieur réseau déployé par GPO.`
         : lab.id === 'tp-bur-03-quai3-pack'
         ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (QUAI N°3) :

@@ -95,8 +95,9 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
   };
 
   const processExcel = async (file: File) => {
-    if (!file.name.toLowerCase().endsWith('.xlsx') && !file.name.toLowerCase().endsWith('.xls')) {
-      alert('Format attendu pour l’Acte 1 : .xlsx (depuis Excel ou Google Sheets > Fichier > Télécharger > Excel .xlsx).');
+    const lower = file.name.toLowerCase();
+    if (!lower.endsWith('.xlsx') && !lower.endsWith('.xls') && !lower.endsWith('.ods')) {
+      alert('Format attendu pour l’Acte 1 : .xlsx ou .ods (LibreOffice Calc / Excel).');
       return;
     }
     setIsAuditingXlsx(true);
@@ -115,8 +116,13 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
   };
 
   const processDocx = async (file: File) => {
-    if (!file.name.toLowerCase().endsWith('.docx')) {
-      alert('Format attendu pour l’Acte 2 : .docx (depuis Word ou Google Docs > Fichier > Télécharger > Word .docx).');
+    const lower = file.name.toLowerCase();
+    if (!lower.endsWith('.docx') && !(isDotation && lower.endsWith('.odt'))) {
+      alert(
+        isDotation
+          ? 'Format attendu pour l’Acte 2 : .odt (LibreOffice Writer) ou .docx.'
+          : 'Format attendu pour l’Acte 2 : .docx (depuis Word ou Google Docs > Fichier > Télécharger > Word .docx).'
+      );
       return;
     }
     setIsAuditingDocx(true);
@@ -156,7 +162,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           <input
             type="file"
             ref={xlsxRef}
-            accept=".xlsx,.xls"
+            accept={isDotation ? '.xlsx,.xls,.ods' : '.xlsx,.xls'}
             className="hidden"
             onChange={(e) => e.target.files?.[0] && processExcel(e.target.files[0])}
             disabled={disabled}
@@ -172,10 +178,10 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           </div>
           <div>
             <div className="text-xs font-bold text-white font-['Lexend']">
-              Acte 1 : Déposer le tableur (.xlsx)
+              {isDotation ? 'Acte 1 : Déposer le tableur (.ods / .xlsx)' : 'Acte 1 : Déposer le tableur (.xlsx)'}
             </div>
             <div className="text-[11px] text-slate-400 mt-0.5">
-              Excel ou Google Sheets (Télécharger .xlsx)
+              {isDotation ? 'LibreOffice Calc (.ods ou .xlsx)' : 'Excel ou Google Sheets (Télécharger .xlsx)'}
             </div>
           </div>
           {excelAudit ? (
@@ -207,7 +213,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           <input
             type="file"
             ref={docxRef}
-            accept=".docx"
+            accept={isDotation ? '.odt,.docx' : '.docx'}
             className="hidden"
             onChange={(e) => e.target.files?.[0] && processDocx(e.target.files[0])}
             disabled={disabled}
@@ -223,10 +229,10 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           </div>
           <div>
             <div className="text-xs font-bold text-white font-['Lexend']">
-              Acte 2 : Déposer le document (.docx)
+              {isDotation ? 'Acte 2 : Déposer le document (.odt / .docx)' : 'Acte 2 : Déposer le document (.docx)'}
             </div>
             <div className="text-[11px] text-slate-400 mt-0.5">
-              Word ou Google Docs (Télécharger .docx)
+              {isDotation ? 'LibreOffice Writer (.odt ou .docx)' : 'Word ou Google Docs (Télécharger .docx)'}
             </div>
           </div>
           {docxAudit ? (
