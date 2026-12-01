@@ -104,7 +104,7 @@ export async function auditDotationExcel(
       leadingTrailingSpaces++;
     }
 
-    if (civ !== 'M.' && civ !== 'Mme') {
+    if (civ !== 'M.' && civ !== 'Mme' && civ !== 'Mme.') {
       badCivilites++;
     }
 

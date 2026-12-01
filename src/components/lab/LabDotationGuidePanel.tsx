@@ -227,9 +227,9 @@ export const LabDotationGuidePanel: React.FC = () => {
             <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
               <div className="text-xs font-bold text-white">3. Uniformiser les civilités (col. A) &amp; codes postaux (col. E)</div>
               <p className="text-xs text-slate-300">
-                <strong>Sélectionnez uniquement la colonne A (<code>Civilite</code>)</strong>, appuyez sur <strong>Ctrl + H</strong>, cochez <strong>Cellules entières</strong> et <strong>Sélection active uniquement</strong>, puis remplacez <code className="text-amber-300">Monsieur</code> et <code className="text-amber-300">Mr</code> par <code className="text-emerald-300">M.</code>, et <code className="text-amber-300">Madame</code> par <code className="text-emerald-300">Mme</code>.
+                <strong>Sélectionnez uniquement la colonne A (<code>Civilite</code>)</strong>, appuyez sur <strong>Ctrl + H</strong>, cochez <strong>Cellules entières</strong> et <strong>Sélection active uniquement</strong>, puis remplacez <code className="text-amber-300">Monsieur</code> et <code className="text-amber-300">Mr</code> par <code className="text-emerald-300">M.</code>, et <code className="text-amber-300">Madame</code> par <code className="text-emerald-300">Mme</code> (sans point).
                 <br />
-                Ensuite, sélectionnez <strong>E2:E86</strong> → <strong>Ctrl + 1</strong> (<em>Formater les cellules</em>) → onglet <strong>Nombres</strong> → dans <em>Description de format</em>, tapez <code className="text-emerald-300">00000</code> → OK (les <code>6000</code> passent en <code>06000</code>).
+                Ensuite, sélectionnez <strong>E2:E86</strong> → <strong>Ctrl + 1</strong> (<em>Formater les cellules</em>) → onglet <strong>Nombres</strong> → montez <strong>Zéros non significatifs</strong> de <code>1</code> à <code className="text-emerald-300">5</code> (ou <em>Description de format</em> : <code className="text-emerald-300">00000</code> + coche ✓) → OK (les <code>6000</code> passent en <code>06000</code>).
               </p>
             </div>
 
