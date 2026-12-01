@@ -216,11 +216,11 @@ export const LabDotationGuidePanel: React.FC = () => {
                 </button>
               </div>
               <p className="text-xs text-slate-300">
-                En <strong>L2</strong>, tapez <code className="text-teal-300">=SUPPRESPACE(B2)</code> et en <strong>M2</strong>, <code className="text-teal-300">=SUPPRESPACE(C2)</code>. Recopiez jusqu&apos;à la ligne 86, faites <strong>Ctrl + C</strong>, cliquez sur <strong>B2</strong> puis <strong>Ctrl + Maj + V</strong> (<em>Collage spécial</em> → cochez uniquement <strong>Texte</strong>, décochez <em>Formules</em>) → OK. Supprimez ensuite les colonnes L et M.
+                En <strong>L2</strong>, tapez <code className="text-teal-300">=SUPPRESPACE(B2)</code> et en <strong>M2</strong>, <code className="text-teal-300">=SUPPRESPACE(C2)</code>. Recopiez jusqu&apos;à la ligne 86, faites <strong>Ctrl + C</strong>, cliquez sur <strong>B2</strong> puis <strong>Ctrl + Maj + V</strong> (<em>Collage spécial</em>) → cliquez sur <strong>Valeurs uniquement</strong> (en haut de la fenêtre, ou cochez uniquement <strong>Texte</strong> sans <em>Formules</em>) → <strong>OK</strong>. Supprimez ensuite les colonnes L et M.
               </p>
               <div className="flex items-start gap-2 text-[11px] text-amber-300 bg-amber-500/10 p-2 rounded-xl">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                <span>Attention : faites toujours le <strong>Collage spécial Texte (Ctrl + Maj + V)</strong> AVANT de supprimer les colonnes L et M (sinon erreur <code>#REF!</code>).</span>
+                <span>Attention : faites toujours le <strong>Collage spécial &gt; Valeurs uniquement (Ctrl + Maj + V)</strong> AVANT de supprimer les colonnes L et M (sinon erreur <code>#REF!</code>).</span>
               </div>
             </div>
 
