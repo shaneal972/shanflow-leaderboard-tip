@@ -26,8 +26,8 @@ export default function RessourcesPage() {
 
   const toolTabs = [
     { id: 'all', label: 'Toutes les ressources', icon: BookOpen, count: RESSOURCES_DATA.length },
-    { id: 'sheets', label: 'Sheets & Excel', icon: FileSpreadsheet, color: 'text-emerald-400', count: RESSOURCES_DATA.filter(r => r.outil === 'sheets').length },
-    { id: 'docs', label: 'Docs & Word', icon: FileText, color: 'text-blue-400', count: RESSOURCES_DATA.filter(r => r.outil === 'docs').length },
+    { id: 'sheets', label: 'Calc, Excel & Sheets', icon: FileSpreadsheet, color: 'text-emerald-400', count: RESSOURCES_DATA.filter(r => r.outil === 'sheets').length },
+    { id: 'docs', label: 'Writer, Word & Docs', icon: FileText, color: 'text-blue-400', count: RESSOURCES_DATA.filter(r => r.outil === 'docs').length },
     { id: 'slides', label: 'Slides & Présentations', icon: Presentation, color: 'text-amber-400', count: RESSOURCES_DATA.filter(r => r.outil === 'slides').length },
     { id: 'gmail', label: 'Gmail & Workspace', icon: Mail, color: 'text-rose-400', count: RESSOURCES_DATA.filter(r => r.outil === 'gmail').length },
   ] as const;

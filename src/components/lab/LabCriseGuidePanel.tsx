@@ -411,10 +411,21 @@ export const LabCriseGuidePanel: React.FC = () => {
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
-            <div className="font-bold text-emerald-300">Bonus 1 (Calc) : Tableau croisé dynamique + Alerte stock critique</div>
+          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="font-bold text-emerald-300">Bonus 1 (Calc) : Tableau croisé dynamique + Alerte stock critique</div>
+              <a
+                href="/ressources/calc-excel-tableaux-croises-dynamiques"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-mono text-emerald-300 transition-colors"
+              >
+                <BookOpen className="w-3 h-3" />
+                <span>Ouvrir le cours TCD pas-à-pas</span>
+              </a>
+            </div>
             <p className="text-slate-300 leading-relaxed">
-              1. Sur votre classeur réparé, sélectionnez A1:J43 → <strong>Insertion → Tableau croisé dynamique</strong> (Nouvelle feuille) : mettez <code className="text-white">Site</code> en Lignes, <code className="text-white">Categorie</code> en Colonnes et <code className="text-white">Total_TTC</code> en Champs de données pour livrer la ventilation par site à Sandrine MOULIN.
+              1. Sur votre classeur réparé, sélectionnez A1:J43 (sans la ligne TOTAL 44) → <strong>Insertion → Tableau croisé dynamique</strong> (Nouvelle feuille) : mettez <code className="text-white">Site</code> en Lignes, <code className="text-white">Categorie</code> en Colonnes et <code className="text-white">Total_TTC</code> en Champs de données pour livrer la ventilation par site à Sandrine MOULIN.
             </p>
             <p className="text-slate-300 leading-relaxed">
               2. Appliquez une <strong>Mise en forme conditionnelle</strong> (<code className="text-white">Format → Conditionnel → Condition</code>) sur la colonne <code className="text-white">Quantite</code> (F2:F43) : fond rouge si la valeur est <strong>inférieure à 5</strong> (identifie les ruptures imminentes de stock).

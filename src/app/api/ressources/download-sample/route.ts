@@ -1,11 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import * as XLSX from 'xlsx';
+import { buildCriseCorrigeWorkbook } from '@/lib/lab/criseCsvDataset';
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const fileKey = searchParams.get('file');
+
+    if (fileKey === 'tcd-stock') {
+      const wb = buildCriseCorrigeWorkbook();
+      const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
+      return new Response(buffer, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'Content-Disposition': 'attachment; filename="KLF_Entrainement_TCD_Stock_Antilles.xlsx"',
+          'Cache-Control': 'public, max-age=3600',
+        },
+      });
+    }
 
     const fileMap: Record<string, { filename: string; contentType: string }> = {
       'zebra-doc': {

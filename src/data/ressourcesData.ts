@@ -2,6 +2,167 @@ import { BureautiqueRessource } from '@/types/ressource';
 
 export const RESSOURCES_DATA: BureautiqueRessource[] = [
   {
+    id: 'calc-excel-tableaux-croises-dynamiques',
+    slug: 'calc-excel-tableaux-croises-dynamiques',
+    titre: 'Maîtriser les tableaux croisés dynamiques (TCD) sur LibreOffice Calc, Excel et Sheets',
+    outil: 'sheets',
+    categorie: 'Analyse décisionnelle & Tableaux de bord DSI',
+    palier: 'Palier 2',
+    tempsLecture: '10-12 min',
+    resume: 'Synthétiser un tableau brut de plusieurs dizaines ou milliers de lignes en un tableau de bord croisé en moins de 30 secondes sans écrire une seule formule : règles d’or de la base source, anatomie des 4 zones (Lignes, Colonnes, Données, Filtres), actualisation et formatage direction.',
+    ticketAssocieId: 'TCK-110',
+    badgeAssocieId: 'office_collab_pilot',
+    fichierExerciceNom: 'KLF_Entrainement_TCD_Stock_Antilles.xlsx',
+    fichierExerciceUrl: '/api/ressources/download-sample?file=tcd-stock',
+    fichierFormat: '.xlsx',
+    autopsieAvantApres: {
+      defauts: [
+        'Empilement de 20 formules =SOMME.SI.ENS(...) saisies à la main qui deviennent fausses dès qu’un nouveau site ou une nouvelle catégorie apparaît.',
+        'Inclusion de la ligne TOTAL GÉNÉRAL dans la plage source, ce qui multiplie silencieusement tous les chiffres du TCD par deux.',
+        'Cellules fusionnées ou en-têtes vides dans le tableau d’origine, provoquant un refus de création du tableau croisé dynamique.',
+        'Oubli d’actualiser le TCD après modification d’un prix ou d’une quantité, livrant un reporting obsolète à la direction.'
+      ],
+      solutionsDSI: [
+        'Création d’une synthèse croisée Site × Catégorie en 15 secondes via Insertion > Tableau croisé dynamique, sans formule fragile à maintenir.',
+        'Base source strictement normalisée (1 ligne d’en-têtes uniques, 0 ligne vide, 0 ligne de total dans la plage sélectionnée).',
+        'Double-clic sur le champ de données pour basculer instantanément entre Somme, Nombre, Moyenne et pourcentage du total général.',
+        'Réflexe d’actualisation systématique (clic droit > Actualiser) avant tout export PDF ou présentation en comité de direction.'
+      ]
+    },
+    objectifsPeda: [
+      'Préparer une base de données tabulaire irréprochable avant de créer un tableau croisé dynamique.',
+      'Comprendre et manipuler sans hésitation les 4 zones d’un TCD : Filtres, Colonnes, Lignes et Données (Valeurs).',
+      'Construire un tableau croisé dynamique opérationnel sur LibreOffice Calc 26.8, Microsoft Excel et Google Sheets.',
+      'Modifier la fonction de synthèse (Somme, Nombre, Moyenne, % du total) et formater les résultats selon la charte DSI.',
+      'Actualiser un TCD après mise à jour des données sources et éviter les pièges classiques de double comptage.'
+    ],
+    prerequis: [
+      'Savoir ouvrir un classeur dans LibreOffice Calc, Microsoft Excel ou Google Sheets.',
+      'Distinguer un texte d’un vrai nombre formaté en monétaire (€).'
+    ],
+    miseEnSituationKLF: 'À l’entrepôt de Jarry, Sandrine MOULIN (Exploitation & Stock) et Valérie LÉOTIN (Contrôle de Gestion) disposent d’un inventaire consolidé de 42 références réparties sur 5 sites (Jarry, Baie-Mahault, Pointe-à-Pitre, Fort-de-France, Nice Transit) et 5 catégories. La direction demande pour 15h00 un tableau récapitulatif exact de la valeur TTC par site et par catégorie, ainsi que le nombre d’articles en stock critique. Écrire des formules =SOMME.SI.ENS à la main prendrait 25 minutes avec un fort risque d’erreur : avec un tableau croisé dynamique, le rapport est prêt et fiable en 30 secondes.',
+    raccourcisCles: [
+      { touche: 'Ctrl + A (ou Ctrl + *)', action: 'Sélectionner instantanément tout le bloc de données continu sans la ligne de total séparée', plateforme: 'windows' },
+      { touche: 'Clic droit → Actualiser', action: 'Recalculer le tableau croisé dynamique après modification de la feuille source', plateforme: 'universel' },
+      { touche: 'Clic droit → Propriétés', action: 'Rouvrir le panneau de configuration des 4 zones du TCD dans LibreOffice Calc', plateforme: 'universel' },
+      { touche: 'Double-clic sur un total', action: 'Explorer le détail : ouvre une nouvelle feuille listant uniquement les lignes sources composant ce chiffre', plateforme: 'universel' },
+      { touche: 'Alt + F5 (Excel)', action: 'Actualiser rapidement le tableau croisé dynamique sélectionné dans Excel', plateforme: 'windows' }
+    ],
+    etapesDetaillees: [
+      {
+        numero: 1,
+        titre: 'Comprendre le principe du TCD en 30 secondes (sans jargon)',
+        detail: 'Un tableau croisé dynamique (TCD) est un moteur de synthèse automatique. Il lit votre tableau brut ligne par ligne (sans jamais le modifier), regroupe les lignes qui ont les mêmes étiquettes (par exemple tous les articles de Jarry en Réfrigération) et calcule automatiquement la somme, le nombre ou la moyenne au croisement des lignes et des colonnes. On parle de tableau « dynamique » car un simple glisser-déposer permet de changer d’angle d’analyse en 2 secondes.',
+        consigneTech: 'Règle d’or : ne touchez jamais aux formules dans le tableau source pour faire une synthèse. Laissez la feuille source intacte et construisez le TCD sur une feuille dédiée.',
+        astuceDSI: 'Un TCD ne détruit jamais vos données d’origine : vous pouvez tester autant de combinaisons de lignes et de colonnes que vous voulez sans aucun risque.'
+      },
+      {
+        numero: 2,
+        titre: 'Vérifier les 4 règles d’or de la base source (avant de cliquer)',
+        detail: 'Avant d’insérer un TCD, un technicien DSI vérifie toujours la propreté du tableau source : 1) Chaque colonne possède un titre unique sur la ligne 1, sans aucune cellule fusionnée ; 2) Aucune ligne ni colonne entièrement vide ne coupe le tableau en deux ; 3) Les montants et quantités sont de vrais nombres (alignés à droite) et non du texte ; 4) La plage sélectionnée EXCLUT impérativement toute ligne de TOTAL GÉNÉRAL située en bas du tableau.',
+        exempleCode: 'Plage correcte : A1:J43  (En-têtes en ligne 1 + 42 articles lignes 2 à 43)\nPlage INTERDITE : A1:J44 (inclut la ligne 44 TOTAL GÉNÉRAL -> double tous les montants !)',
+        consigneTech: 'Si vous laissez une ligne vide entre les articles ou incluez la ligne TOTAL, votre TCD affichera des résultats faux ou créera une ligne "(vide)".'
+      },
+      {
+        numero: 3,
+        titre: 'Lancer la création du TCD (LibreOffice Calc, Excel & Google Sheets)',
+        detail: 'Sélectionnez uniquement votre base propre (ex : A1:J43 dans le fichier d’entraînement) puis ouvrez l’assistant selon votre logiciel : dans LibreOffice Calc 26.8, cliquez sur [Insertion] > [Tableau croisé dynamique…] puis validez [Sélection active] → OK. Dans Microsoft Excel, cliquez sur [Insertion] > [Tableau croisé dynamique] → [Nouvelle feuille de calcul] → OK. Dans Google Sheets, cliquez sur [Insertion] > [Tableau croisé dynamique] → [Nouvelle feuille].',
+        exempleCode: 'LibreOffice Calc : Insertion > Tableau croisé dynamique > Sélection active > OK\nMicrosoft Excel  : Insertion > Tableau croisé dynamique > Nouvelle feuille > OK\nGoogle Sheets    : Insertion > Tableau croisé dynamique > Nouvelle feuille',
+        astuceDSI: 'Dans LibreOffice Calc, cliquez sur la section « Source et destination » en bas de la fenêtre pour vérifier que la destination est bien « Nouvelle feuille » (évite d’écraser vos données).'
+      },
+      {
+        numero: 4,
+        titre: 'Placer les champs dans les 4 zones clés (le cœur de la méthode)',
+        detail: 'Une fenêtre (Calc) ou un volet latéral (Excel/Sheets) affiche vos colonnes disponibles et 4 zones de dépôt : glissez chaque champ au bon endroit selon la question métier posée. Pour connaître la valeur TTC par Site et par Catégorie : glissez « Site » dans [Champs de ligne], « Categorie » dans [Champs de colonne], « Total_TTC » dans [Champs de données / Valeurs], et optionnellement « Code_Postal » dans [Filtres]. Validez par OK.',
+        exempleCode: 'Zone LIGNES    : Site         (affiche 1 ligne par entrepôt : Jarry, FDF, PAP...)\nZone COLONNES  : Categorie    (affiche 1 colonne par famille : Réseau, Sécurité...)\nZone DONNÉES   : Total_TTC    (calcule automatiquement Somme - Total_TTC au croisement)\nZone FILTRES   : Code_Postal  (ajoute un menu déroulant de filtrage global en haut)',
+        consigneTech: 'Règle de lisibilité : placez toujours le champ qui contient le PLUS de valeurs différentes en LIGNES (vertical) et celui qui en a le MOINS en COLONNES (horizontal).'
+      },
+      {
+        numero: 5,
+        titre: 'Changer le calcul (Somme, Nombre, Moyenne, %) et formater en €',
+        detail: 'Par défaut, un champ numérique se calcule en Somme et un champ texte en Nombre. Pour changer : dans LibreOffice Calc (clic droit dans le TCD > Propriétés), double-cliquez sur « Somme - Total_TTC » dans la zone Champs de données pour choisir Nombre, Moyenne, Max ou Min. Vous pouvez aussi cliquer sur « Valeur affichée » → « % du total » pour voir le poids relatif de chaque site. Enfin, sélectionnez les cellules chiffrées du TCD et appliquez le format Monétaire (€) avec 2 décimales.',
+        exempleCode: 'Objectif "Combien de références par site ?" -> Champ Ref_Article en Données (Nombre)\nObjectif "Part de chaque site en %"         -> Total_TTC > Valeur affichée > % du total',
+        astuceDSI: 'Vous pouvez glisser deux fois le même champ Total_TTC dans la zone Données : le premier en Somme (€) et le second en % du total général.'
+      },
+      {
+        numero: 6,
+        titre: 'Mettre à jour un TCD après modification de la source (réflexe critique)',
+        detail: 'Contrairement à une formule =SOMME(...), un tableau croisé dynamique garde une copie en mémoire (le cache) et ne se met PAS à jour automatiquement lorsque vous modifiez un prix ou une quantité dans la feuille source. Après toute modification de données, faites impérativement un clic droit n’importe où dans le TCD puis cliquez sur [Actualiser]. Si vous avez ajouté de nouvelles lignes en bas de la source, ouvrez [Propriétés] (Calc) ou [Modifier la source de données] (Excel) pour agrandir la plage.',
+        consigneTech: 'Avant chaque export PDF ou envoi par e-mail à un responsable, exécutez toujours un clic droit > Actualiser sur chaque TCD du classeur.'
+      },
+      {
+        numero: 7,
+        titre: 'Trier du plus grand au plus petit et valoriser devant le jury TIP',
+        detail: 'Un tableau de bord professionnel classe toujours les résultats par ordre d’importance. Dans Calc (clic droit > Propriétés > double-clic sur Site > bouton Options…), choisissez le tri Décroissant sur « Somme - Total_TTC » afin d’afficher en premier le site qui pèse le plus lourd financièrement. Pour aller encore plus loin, double-cliquez sur n’importe quel total du TCD : Calc/Excel génère instantanément une feuille d’audit listant les lignes exactes qui composent ce montant.',
+        astuceDSI: 'En soutenance de Dossier Professionnel (DP), montrer que vous maîtrisez le double-clic d’audit (drill-down) et l’actualisation d’un TCD prouve une maîtrise bureautique niveau support N2.'
+      }
+    ],
+    piegesAEviter: [
+      'Inclure la ligne TOTAL GÉNÉRAL de la feuille source dans la sélection du TCD : tous les sous-totaux et le total général sont immédiatement doublés.',
+      'Oublier de faire Clic droit > Actualiser après avoir corrigé une quantité ou un prix dans l’onglet source.',
+      'Glisser un champ contenant 50 valeurs différentes (ex : Ref_Article) dans la zone Colonnes, ce qui crée un tableau illisible de 50 colonnes de large.',
+      'Tenter de taper ou d’effacer directement un chiffre à la main à l’intérieur d’un TCD au lieu de corriger la donnée dans la feuille source.'
+    ],
+    exerciceApplication: {
+      enonce: 'Téléchargez le classeur d’entraînement "KLF_Entrainement_TCD_Stock_Antilles.xlsx" (42 références déjà chiffrées en HT, TVA 8,5 % et TTC). 1) Sélectionnez uniquement A1:J43 (sans la ligne 44 TOTAL GÉNÉRAL) ; 2) Créez un tableau croisé dynamique sur une nouvelle feuille croisant Site (Lignes), Categorie (Colonnes) et Somme de Total_TTC (Données) ; 3) Formatez les montants en euros (€) et vérifiez que le Total général affiche exactement 26 196,19 € ; 4) Ajoutez Code_Postal en zone Filtre et isolez uniquement les articles du 97122.',
+      criteresReussite: [
+        'La plage source sélectionnée est strictement A1:J43 (la ligne 44 TOTAL GÉNÉRAL est exclue).',
+        'Le TCD est placé sur une nouvelle feuille dédiée avec 5 sites en lignes et 5 catégories en colonnes.',
+        'Le total général TTC du TCD concorde exactement avec la feuille source : 26 196,19 €.',
+        'Le filtre Code_Postal permet d’isoler en 1 clic le stock de Baie-Mahault / Jarry (97122).'
+      ],
+      solutionAttendue: 'Zone Lignes : Site | Zone Colonnes : Categorie | Zone Données : Somme - Total_TTC (format €) | Zone Filtre : Code_Postal. Total général attendu sans filtre : 26 196,19 €.',
+      fichierNom: 'KLF_Entrainement_TCD_Stock_Antilles.xlsx',
+      fichierUrl: '/api/ressources/download-sample?file=tcd-stock'
+    },
+    miniQuiz: [
+      {
+        question: 'Que se passe-t-il si vous incluez la ligne TOTAL GÉNÉRAL de votre tableau source dans la plage d’un tableau croisé dynamique ?',
+        options: [
+          'Le tableur convertit automatiquement les montants en pourcentages.',
+          'Les colonnes de texte sont masquées lors de la génération du rapport.',
+          'Le total général calculé par le TCD est exactement doublé par erreur.',
+          'Le fichier passe en lecture seule jusqu’à sa fermeture complète.'
+        ],
+        reponseCorrecte: 2,
+        explication: 'Le TCD additionne toutes les lignes de la plage source : s’il lit aussi la ligne TOTAL GÉNÉRAL, il l’ajoute aux 42 lignes de détail et double tous les totaux.'
+      },
+      {
+        question: 'Dans quelle zone du TCD devez-vous glisser le champ « Total_TTC » pour additionner les montants au croisement des sites et des catégories ?',
+        options: [
+          'Dans la zone Champs de données (ou Valeurs).',
+          'Dans la zone Filtres située au-dessus du tableau.',
+          'Dans la zone Champs de ligne sous les sites.',
+          'Dans la zone Champs de colonne des catégories.'
+        ],
+        reponseCorrecte: 0,
+        explication: 'La zone Champs de données (appelée Valeurs dans Excel/Sheets) est dédiée aux indicateurs calculés : Somme, Nombre, Moyenne, Min ou Max.'
+      },
+      {
+        question: 'Vous modifiez un prix unitaire dans la feuille source après avoir créé votre TCD. Quelle action est indispensable pour mettre le TCD à jour ?',
+        options: [
+          'Supprimer la feuille du TCD et recréer le tableau depuis le début.',
+          'Taper manuellement le nouveau montant directement dans le TCD.',
+          'Enregistrer le classeur au format CSV puis le rouvrir dans Calc.',
+          'Faire un clic droit dans le TCD puis cliquer sur Actualiser.'
+        ],
+        reponseCorrecte: 3,
+        explication: 'Un TCD fonctionne sur un cache mémoire : clic droit > Actualiser force le recalcul complet à partir des nouvelles valeurs de la feuille source.'
+      },
+      {
+        question: 'Quel résultat obtient-on lorsqu’on double-clique sur un montant total à l’intérieur d’un tableau croisé dynamique ?',
+        options: [
+          'Le format monétaire bascule immédiatement en format texte brut.',
+          'Une nouvelle feuille s’ouvre avec le détail des lignes sources.',
+          'La ligne correspondante est effacée de la base de données source.',
+          'Le logiciel lance l’exportation directe du classeur en PDF.'
+        ],
+        reponseCorrecte: 1,
+        explication: 'Le double-clic (drill-down) extrait dans une nouvelle feuille toutes les lignes exactes qui composent le chiffre cliqué, idéal pour un contrôle rapide.'
+      }
+    ]
+  },
+  {
     id: 'sheets-figeage-pourcentages',
     slug: 'sheets-figeage-pourcentages',
     titre: 'Figeage des volets & calculs de pourcentages rigoureux',

@@ -134,7 +134,7 @@ export default function RessourceDetailPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${toolColor}`}>
             <ToolIcon className="w-4 h-4" />
-            <span>{isSheets ? 'Google Sheets & Excel' : isDocs ? 'Google Docs & Word' : isSlides ? 'Google Slides' : 'Gmail'}</span>
+            <span>{isSheets ? 'LibreOffice Calc, Excel & Sheets' : isDocs ? 'LibreOffice Writer, Word & Docs' : isSlides ? 'Google Slides' : 'Gmail'}</span>
           </span>
 
           <span className="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-slate-300">
