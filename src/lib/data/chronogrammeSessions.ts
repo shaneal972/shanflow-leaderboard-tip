@@ -358,13 +358,13 @@ export const CHRONOGRAMME_SESSIONS: ChronogrammeSession[] = [
       { bold: 'Gérer les séparateurs de données ', text: '(point-virgule vs virgule) lors de l\'import/export inter-logiciels.' }
     ],
     contenu: [
-      { bold: 'Cas pratique de crash : ', text: 'Fichier d\'extraction de caisse ou de stock inexploitable avec caractères hiéroglyphiques.' },
-      { bold: 'Méthode de conversion : ', text: 'Ouverture via éditeur de texte brut (Notepad++), conversion d\'encodage et réimportation dans le tableur.' },
-      { bold: 'Procédures de sauvegarde réflexe : ', text: 'Configuration de la récupération automatique et des versions d\'historique sur le Cloud.' }
+      { bold: 'Cas pratique de crash (Sandrine MOULIN) : ', text: 'Export ERP de stock (42 références) inexploitable après coupure EDF : encodage UTF-8 sans BOM, séparateur virgule et décimales US.' },
+      { bold: 'Réparation CSV & Forensique ZIP : ', text: 'Import propre dans LibreOffice Calc (UTF-8, Anglais US, Texte 06000, HT/TVA 8,5 %/TTC) et inspection de l’archive .odt renommée en .zip.' },
+      { bold: 'Sauvegarde réflexe & PDF conforme : ', text: 'Récupération automatique LibreOffice (5 min + copie), export PDF Paysage 1 page et auto-audit 6 jalons sur Tech Lab.' }
     ],
     supports: [
-      { bold: 'Échantillons de fichiers CSV corrompus ', text: 'avec erreurs d\'accents et de séparateurs.' },
-      { bold: 'Éditeurs de texte avancés et tableur.' }
+      { bold: 'Tech Lab klf-leaderboard : ', text: 'Atelier tp-bur-05-crise-csv-doc (KLF_Stock_Urgence_CSV_BRUT.csv et KLF_Rapport_Crise_SAUVETAGE.odt).' },
+      { bold: 'LibreOffice 26.8 (Calc & Writer) et Bloc-notes / Notepad++.', text: '' }
     ],
     remarques: [
       { bold: 'Réflexe technique précieux : ', text: 'savoir qu\'un fichier cassé peut souvent être réparé en 1 minute sans tout ressaisir est une révélation pour les stagiaires.' }

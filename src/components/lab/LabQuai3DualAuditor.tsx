@@ -5,6 +5,7 @@ import confetti from 'canvas-confetti';
 import { Lab, LabAuditSummary } from '@/types/tip';
 import { auditQuai3Excel, auditQuai3Docx, mergeQuai3Audits } from '@/lib/lab/quai3AuditEngine';
 import { auditDotationExcel, auditDotationDocx, mergeDotationAudits } from '@/lib/lab/dotationAuditEngine';
+import { auditCriseCalc, auditCriseDocument, mergeCriseAudits } from '@/lib/lab/criseAuditEngine';
 import {
   FileSpreadsheet,
   FileText,
@@ -28,16 +29,20 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
   disabled = false,
 }) => {
   const isDotation = lab.id === 'tp-bur-04-dsi-dotation';
-  const mergeFn = isDotation ? mergeDotationAudits : mergeQuai3Audits;
-  const excelExpectedCount = isDotation ? 3 : 4;
-  const docxExpectedCount = isDotation ? 3 : 2;
+  const isCrise = lab.id === 'tp-bur-05-crise-csv-doc';
+  const isLibreOfficeDual = isDotation || isCrise;
+  const mergeFn = isCrise ? mergeCriseAudits : isDotation ? mergeDotationAudits : mergeQuai3Audits;
+  const excelExpectedCount = isLibreOfficeDual ? 3 : 4;
+  const docxExpectedCount = isLibreOfficeDual ? 3 : 2;
 
   const [excelAudit, setExcelAudit] = useState<LabAuditSummary | null>(() => {
     if (!initialAudit?.details) return null;
     const excelDetails = initialAudit.details.filter((d) =>
-      isDotation
-        ? d.milestoneId.startsWith('d1') || d.milestoneId.startsWith('d2') || d.milestoneId.startsWith('d3')
-        : d.milestoneId.startsWith('q1') || d.milestoneId.startsWith('q2') || d.milestoneId.startsWith('q3') || d.milestoneId.startsWith('q4')
+      isCrise
+        ? d.milestoneId.startsWith('c1') || d.milestoneId.startsWith('c2') || d.milestoneId.startsWith('c3')
+        : isDotation
+          ? d.milestoneId.startsWith('d1') || d.milestoneId.startsWith('d2') || d.milestoneId.startsWith('d3')
+          : d.milestoneId.startsWith('q1') || d.milestoneId.startsWith('q2') || d.milestoneId.startsWith('q3') || d.milestoneId.startsWith('q4')
     );
     if (excelDetails.length === 0) return null;
     const valid = excelDetails.filter((d) => d.status === 'valide').length;
@@ -56,9 +61,11 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
   const [docxAudit, setDocxAudit] = useState<LabAuditSummary | null>(() => {
     if (!initialAudit?.details) return null;
     const docxDetails = initialAudit.details.filter((d) =>
-      isDotation
-        ? d.milestoneId.startsWith('d4') || d.milestoneId.startsWith('d5') || d.milestoneId.startsWith('d6')
-        : d.milestoneId.startsWith('q5') || d.milestoneId.startsWith('q6')
+      isCrise
+        ? d.milestoneId.startsWith('c4') || d.milestoneId.startsWith('c5') || d.milestoneId.startsWith('c6')
+        : isDotation
+          ? d.milestoneId.startsWith('d4') || d.milestoneId.startsWith('d5') || d.milestoneId.startsWith('d6')
+          : d.milestoneId.startsWith('q5') || d.milestoneId.startsWith('q6')
     );
     if (docxDetails.length === 0) return null;
     const valid = docxDetails.filter((d) => d.status === 'valide').length;
@@ -103,9 +110,11 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
     setIsAuditingXlsx(true);
     try {
       const buf = await file.arrayBuffer();
-      const summary = isDotation
-        ? await auditDotationExcel(buf, file.name, file.size)
-        : await auditQuai3Excel(buf, file.name, file.size);
+      const summary = isCrise
+        ? await auditCriseCalc(buf, file.name, file.size)
+        : isDotation
+          ? await auditDotationExcel(buf, file.name, file.size)
+          : await auditQuai3Excel(buf, file.name, file.size);
       setExcelAudit(summary);
       handleTriggerMerge(summary, docxAudit);
     } catch (err: any) {
@@ -117,9 +126,9 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
 
   const processDocx = async (file: File) => {
     const lower = file.name.toLowerCase();
-    if (!lower.endsWith('.docx') && !(isDotation && lower.endsWith('.odt'))) {
+    if (!lower.endsWith('.docx') && !(isLibreOfficeDual && lower.endsWith('.odt'))) {
       alert(
-        isDotation
+        isLibreOfficeDual
           ? 'Format attendu pour l’Acte 2 : .odt (LibreOffice Writer) ou .docx.'
           : 'Format attendu pour l’Acte 2 : .docx (depuis Word ou Google Docs > Fichier > Télécharger > Word .docx).'
       );
@@ -128,9 +137,11 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
     setIsAuditingDocx(true);
     try {
       const buf = await file.arrayBuffer();
-      const summary = isDotation
-        ? await auditDotationDocx(buf, file.name, file.size)
-        : await auditQuai3Docx(buf, file.name, file.size);
+      const summary = isCrise
+        ? await auditCriseDocument(buf, file.name, file.size)
+        : isDotation
+          ? await auditDotationDocx(buf, file.name, file.size)
+          : await auditQuai3Docx(buf, file.name, file.size);
       setDocxAudit(summary);
       handleTriggerMerge(excelAudit, summary);
     } catch (err: any) {
@@ -162,7 +173,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           <input
             type="file"
             ref={xlsxRef}
-            accept={isDotation ? '.xlsx,.xls,.ods' : '.xlsx,.xls'}
+            accept={isLibreOfficeDual ? '.xlsx,.xls,.ods' : '.xlsx,.xls'}
             className="hidden"
             onChange={(e) => e.target.files?.[0] && processExcel(e.target.files[0])}
             disabled={disabled}
@@ -178,10 +189,14 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           </div>
           <div>
             <div className="text-xs font-bold text-white font-['Lexend']">
-              {isDotation ? 'Acte 1 : Déposer le tableur (.ods / .xlsx)' : 'Acte 1 : Déposer le tableur (.xlsx)'}
+              {isCrise
+                ? 'Acte 1 : Déposer le CSV réparé (.ods / .xlsx)'
+                : isDotation
+                  ? 'Acte 1 : Déposer le tableur (.ods / .xlsx)'
+                  : 'Acte 1 : Déposer le tableur (.xlsx)'}
             </div>
             <div className="text-[11px] text-slate-400 mt-0.5">
-              {isDotation ? 'LibreOffice Calc (.ods ou .xlsx)' : 'Excel ou Google Sheets (Télécharger .xlsx)'}
+              {isLibreOfficeDual ? 'LibreOffice Calc (.ods ou .xlsx)' : 'Excel ou Google Sheets (Télécharger .xlsx)'}
             </div>
           </div>
           {excelAudit ? (
@@ -213,7 +228,7 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           <input
             type="file"
             ref={docxRef}
-            accept={isDotation ? '.odt,.docx' : '.docx'}
+            accept={isLibreOfficeDual ? '.odt,.docx' : '.docx'}
             className="hidden"
             onChange={(e) => e.target.files?.[0] && processDocx(e.target.files[0])}
             disabled={disabled}
@@ -229,10 +244,14 @@ export const LabQuai3DualAuditor: React.FC<LabQuai3DualAuditorProps> = ({
           </div>
           <div>
             <div className="text-xs font-bold text-white font-['Lexend']">
-              {isDotation ? 'Acte 2 : Déposer le document (.odt / .docx)' : 'Acte 2 : Déposer le document (.docx)'}
+              {isCrise
+                ? 'Acte 2 : Déposer le rapport sauvé (.odt / .docx)'
+                : isDotation
+                  ? 'Acte 2 : Déposer le document (.odt / .docx)'
+                  : 'Acte 2 : Déposer le document (.docx)'}
             </div>
             <div className="text-[11px] text-slate-400 mt-0.5">
-              {isDotation ? 'LibreOffice Writer (.odt ou .docx)' : 'Word ou Google Docs (Télécharger .docx)'}
+              {isLibreOfficeDual ? 'LibreOffice Writer (.odt ou .docx)' : 'Word ou Google Docs (Télécharger .docx)'}
             </div>
           </div>
           {docxAudit ? (

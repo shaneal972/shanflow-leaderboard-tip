@@ -232,7 +232,86 @@ export const LAB_BUR_04_DOTATION: Lab = {
   ],
 };
 
+export const LAB_BUR_05_CRISE: Lab = {
+  id: 'tp-bur-05-crise-csv-doc',
+  titre: 'Gestion de crise documentaire : encodage CSV, archive .odt & export PDF — LibreOffice',
+  description:
+    "Atelier de clôture Palier 2 (2h00, LibreOffice 26.8 Calc & Writer — 75 % guidé / 25 % défi + Bonus Expert) pour Sandrine MOULIN (Exploitation & Stock Jarry). Suite à une micro-coupure EDF, réparez un export ERP CSV aux accents cassés (UTF-8, séparateur virgule, décimales US), inspectez l'archive ZIP d'un .odt pour extraire une preuve forensique, nettoyez le rapport de crise et configurez la récupération automatique + export PDF conforme.",
+  domaine: 'bureautique',
+  palier: 'Palier 2',
+  points_total: 200,
+  points_auto_validation: 100,
+  badge_id: 'office_collab_pilot',
+  fichier_modele_nom: 'KLF_Stock_Urgence_CSV_BRUT.csv',
+  fichier_modele_url: '/api/lab/download-sample?labId=tp-bur-05-crise-csv-doc&part=csv',
+  duree_estimee: '2h00',
+  statut: 'a_venir',
+  objectifs: [
+    'Diagnostiquer et réparer un fichier CSV corrompu (encodage UTF-8 vs Windows-1252, séparateur virgule, décimales Anglais US et codes postaux Texte).',
+    'Automatiser le chiffrage du stock réparé dans LibreOffice Calc (Total HT, TVA Guadeloupe 8,5 %, Total TTC et =SOMME) puis exporter un PDF Paysage sur 1 page en largeur.',
+    'Inspecter la structure interne ZIP d’un document LibreOffice (.odt → .zip) pour récupérer une preuve forensique et assainir les accents cassés (Ctrl + H).',
+    'Configurer la récupération automatique LibreOffice (5 min + copie de sauvegarde) et produire un rapport PDF conforme DSI.',
+  ],
+  consignes_etapes: [
+    'Acte 1 (45 min — Calc) : Téléchargez KLF_Stock_Urgence_CSV_BRUT.csv, importez-le en UTF-8 / Virgule / Anglais (US) / Texte, calculez HT, TVA 8,5 %, TTC et SOMME, puis exportez en PDF Paysage.',
+    'Acte 2 (35 min — Writer + ZIP) : Téléchargez KLF_Rapport_Crise_SAUVETAGE.odt, inspectez une copie renommée en .zip pour récupérer le code forensique, réparez les accents (Ctrl + H), appliquez Titre 1/2 et documentez la récupération auto.',
+    'Acte 3 (15 min — Auto-audit & Carnet) : Déposez votre tableur (.ods/.xlsx) et votre rapport (.odt/.docx) dans l’auto-auditeur pour valider les 6 jalons et soumettez votre Carnet.',
+    'Bonus Expert (Rapides) : Tableau croisé dynamique par Site/Catégorie, alerte stock < 5, export PDF/A protégé par mot de passe et mesures Windows post-coupure EDF.',
+  ],
+  jalons: [
+    {
+      id: 'c1_encodage_colonnes',
+      ordre: 1,
+      titre: 'Calc : Import CSV UTF-8 propre, 42 articles & codes postaux 06000',
+      description: 'Importer en Unicode (UTF-8), séparateur Virgule, zéro caractère cassé (Ã©/Ã¨) et colonne Code_Postal en Texte.',
+      points: 15,
+      critereAudit: '42 lignes réparties en colonnes, 0 mojibake et 4 codes postaux 06000 préservés sur 5 chiffres.',
+    },
+    {
+      id: 'c2_nombres_ht_tva',
+      ordre: 2,
+      titre: 'Calc : Prix numériques (US → FR) & formules HT / TVA 8,5 % / TTC',
+      description: 'Importer Prix_Unitaire_HT en Anglais (US) puis calculer Total_HT, TVA_8_5 (8,5 %) et Total_TTC par formules.',
+      points: 20,
+      critereAudit: '42 prix numériques valides, formules HT, TVA 8,5 % et TTC actives sans erreur #VALEUR!.',
+    },
+    {
+      id: 'c3_synthese_impression',
+      ordre: 3,
+      titre: 'Calc : Totaux dynamiques (=SOMME) & classeur zéro erreur',
+      description: 'Ajouter la ligne TOTAL GÉNÉRAL (=SOMME sur HT, TVA, TTC) et exporter en PDF Paysage 1 page.',
+      points: 15,
+      critereAudit: 'Au moins 2 formules SOMME conformes aux totaux KLF et 0 cellule en erreur.',
+    },
+    {
+      id: 'c4_nettoyage_accents',
+      ordre: 4,
+      titre: 'Writer : Accents réparés (Ctrl + H) & balises crash supprimées',
+      description: 'Éradiquer les 5 séquences cassées (Ã©, Ã¨, Ã´, Ã , â‚¬) et supprimer toutes les balises [RECUP_AUTO_CRASH].',
+      points: 15,
+      critereAudit: 'Zéro caractère mojibake et zéro balise [RECUP_AUTO_CRASH] dans le rapport.',
+    },
+    {
+      id: 'c5_forensic_zip_code',
+      ordre: 5,
+      titre: 'Writer (Défi 1) : Code forensique extrait de l’archive .odt/.zip',
+      description: 'Renommer une copie du .odt en .zip, lire Sauvetage_DSI/preuve_sauvetage.txt et reporter le code DSI.',
+      points: 15,
+      critereAudit: 'Présence du code forensique officiel extrait de l’archive ZIP dans la section 2.',
+    },
+    {
+      id: 'c6_structure_prevention',
+      ordre: 6,
+      titre: 'Writer (Défi 2) : Styles Titre 1/2, bilan chiffré & récupération auto',
+      description: 'Structurer avec Titre 1/2, reporter les montants HT/TVA/TTC du CSV et documenter la récupération auto LibreOffice.',
+      points: 20,
+      critereAudit: 'Au moins 2 styles de titres, montant Total HT/TTC reporté et procédure de récupération automatique complète.',
+    },
+  ],
+};
+
 export const ALL_LABS: Lab[] = [
+  LAB_BUR_05_CRISE,
   LAB_BUR_04_DOTATION,
   LAB_BUR_03_QUAI3,
   LAB_BUR_01,

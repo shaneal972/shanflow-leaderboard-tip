@@ -7,6 +7,8 @@ import { generateQuai3BrutWorkbook } from '@/lib/lab/quai3Workbook';
 import { buildQuai3BrutDocxBuffer } from '@/lib/lab/quai3Docx';
 import { generateDotationBrutWorkbook } from '@/lib/lab/dotationWorkbook';
 import { buildDotationBrutDocxBuffer } from '@/lib/lab/dotationDocx';
+import { buildCriseBrutCsvBuffer } from '@/lib/lab/criseCsvDataset';
+import { buildCriseBrutOdtBuffer } from '@/lib/lab/criseOdt';
 
 export { generateCorinneBrutWorkbook, generateQuai3BrutWorkbook };
 
@@ -26,6 +28,30 @@ export async function GET(req: NextRequest) {
         { error: 'Atelier verrouillé : téléchargement réservé au début de séance.' },
         { status: 403 }
       );
+    }
+
+    if (labId === 'tp-bur-05-crise-csv-doc') {
+      if (part === 'odt') {
+        const odtBuffer = buildCriseBrutOdtBuffer();
+        return new NextResponse(new Uint8Array(odtBuffer), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/vnd.oasis.opendocument.text',
+            'Content-Disposition': 'attachment; filename="KLF_Rapport_Crise_SAUVETAGE.odt"',
+            'Cache-Control': 'no-store, max-age=0',
+          },
+        });
+      }
+
+      const csvBuffer = buildCriseBrutCsvBuffer();
+      return new NextResponse(new Uint8Array(csvBuffer), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="KLF_Stock_Urgence_CSV_BRUT.csv"',
+          'Cache-Control': 'no-store, max-age=0',
+        },
+      });
     }
 
     if (labId === 'tp-bur-04-dsi-dotation') {

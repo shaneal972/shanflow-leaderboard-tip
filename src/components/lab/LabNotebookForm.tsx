@@ -70,7 +70,12 @@ export const LabNotebookForm: React.FC<LabNotebookFormProps> = ({
 
     const totalJalons = currentAudit.milestonesCount || lab.jalons.length || 5;
     const demarcheBlock =
-      lab.id === 'tp-bur-04-dsi-dotation'
+      lab.id === 'tp-bur-05-crise-csv-doc'
+        ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (GESTION DE CRISE DOCUMENTAIRE LIBREOFFICE — 42 RÉFÉRENCES) :
+1. Acte 1 (Diagnostic CSV & LibreOffice Calc) : inspection dans le Bloc-notes, réimportation en Unicode (UTF-8), séparateur Virgule, colonne Code_Postal en Texte (06000) et Prix_Unitaire_HT en Anglais (US) ; calcul dynamique Total_HT, TVA Guadeloupe 8,5 %, Total_TTC et =SOMME ; mise en page Paysage 1 page en largeur + export PDF.
+2. Acte 2 (Forensique ZIP & LibreOffice Writer) : affichage des extensions Windows, copie du .odt renommée en .zip et extraction du code forensique dans Sauvetage_DSI/preuve_sauvetage.txt ; nettoyage des 5 séquences mojibake (Ctrl + H) et des balises [RECUP_AUTO_CRASH] ; structuration Titre 1/2 et report du bilan chiffré.
+3. Prévention DSI : activation de la récupération automatique toutes les 5 minutes + copie de sauvegarde dans LibreOffice (Outils > Options > Chargement/enregistrement) et export PDF conforme.`
+        : lab.id === 'tp-bur-04-dsi-dotation'
         ? `DÉMARCHE TECHNIQUE OPÉRATIONNELLE (PUBLIPOSTAGE DSI LIBREOFFICE — 85 AGENTS) :
 1. Acte 1 (LibreOffice Calc) : suppression des 2 lignes vides, nettoyage des espaces (=SUPPRESPACE + Ctrl+Maj+V Texte), normalisation des civilités (M./Mme col. A), codes postaux sur 5 chiffres (format 00000) et création des colonnes Date_FR (=TEXTE) et Consigne_Securite (=SI).
 2. Acte 2 (LibreOffice Writer) : activation des marques (¶ / Ctrl+F10), assainissement du bloc adresse, liaison de la source Calc (Édition > Changer de base de données > Dotations_KLF), insertion des champs via Ctrl+Maj+F4 et fusion par lettre type (Fichier > Imprimer).
